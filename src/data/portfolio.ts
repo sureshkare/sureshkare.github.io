@@ -6,7 +6,7 @@ export const profile = {
   role: 'Software Development Engineer 2',
   company: 'Dhan AI',
   summary:
-    'I design and ship scalable, event-driven backend systems, from a service-qualification engine that integrates 8+ enterprise systems in parallel to a notification platform reaching 300K+ live users.',
+    'I make backend systems fast and reliable: I have cut API latency by 50%, stopped a Kafka crash loop in production, and architected a service-qualification engine that integrates 8+ enterprise systems in parallel.',
   email: 'suresh20526@gmail.com',
   phone: '+91 8328577085',
   phoneHref: 'tel:+918328577085',
@@ -16,20 +16,22 @@ export const profile = {
 }
 
 export const impact = [
-  { value: '~4 yrs', label: 'Building distributed backend systems since Feb 2023' },
+  { value: '50%', label: 'Lower API latency after fixing memory leaks in a legacy Node.js service' },
+  { value: '60%', label: 'Better system performance after fixing a Kafka consumer crash loop' },
   { value: '8+', label: 'Enterprise systems integrated in parallel, streamed over SSE' },
   { value: '1M+', label: 'Notifications a year delivered to 300K+ live users' },
 ]
 
 export const about = {
   paragraphs: [
-    'I am a full stack engineer with close to 4 years of experience. My focus is the backend: Node.js, TypeScript, Python and Java, with front-end work in React. Most of my work is microservices and event-driven architecture with Kafka, REST and GraphQL API design, and data modeling in PostgreSQL, MongoDB and Redis.',
-    'I started at Dhan AI as a Junior Software Developer on an enterprise notification platform and was promoted twice, to SDE 2. Today I own delivery end to end, lead sprint planning, and architected the Service Qualification Engine from scratch. I care about the parts that keep systems running: containerization, CI/CD, automated testing, observability, quick root-cause fixes in production, and mentoring the engineers around me.',
+    'I am a backend-focused full stack engineer with nearly 4 years of experience building distributed systems that enterprise platforms rely on at scale. I specialize in making services fast and reliable: I have cut API latency by up to 50% through smarter data access and caching, and I design event-driven microservices that hold up under real production load.',
+    'I own features end to end, from API design and data modeling to deployment and monitoring, and I write code with security and maintainability in mind. I started at Dhan AI as a Junior Software Developer and was promoted twice, to SDE 2. Beyond my own work, I communicate clearly across teams, mentor engineers and help raise the bar for code quality.',
+    'I am certified as a Claude Developer and a Claude Forward Deployed Engineer, and I am increasingly focused on bringing AI capabilities into production systems.',
   ],
   facts: [
     { label: 'Languages', value: 'English, Telugu' },
     { label: 'Interests', value: 'Technical blogging, open source contribution' },
-    { label: 'Exploring', value: 'Agentic AI' },
+    { label: 'Focus', value: 'Bringing AI capabilities into production systems' },
   ],
 }
 
@@ -52,22 +54,23 @@ export const experience: Role[] = [
       'Owned delivery end to end, from gathering requirements to production release, and led sprint planning for the team.',
       'Architected and built the Service Qualification Engine from scratch to production-ready, integrating 8+ enterprise systems in parallel with real-time results over Server-Sent Events.',
       'Worked on the Service Qualification Engine and the Field Services & Operations Platform at the same time, delivering both on schedule.',
+      'Fixed a Kafka consumer bug where an uncommitted offset caused a message to be reprocessed in a loop, flooding the system and crashing it. The fix stopped the crashes and improved system performance by 60%.',
       'Mentored teammates through code reviews, pairing and shared ownership, helping them grow into bigger roles.',
       'Took ownership of production issues, driving triage, root-cause analysis and fixes to keep platforms stable.',
     ],
-    environment: ['Node.js', 'TypeScript', 'PostgreSQL', 'Redis', 'BullMQ', 'Server-Sent Events', 'Microservices', 'System Design', 'Kubernetes', 'Elastic Stack'],
+    environment: ['Node.js', 'TypeScript', 'PostgreSQL', 'Redis', 'BullMQ', 'Server-Sent Events', 'Microservices', 'System Design', 'Kubernetes', 'Elastic Stack', 'Kibana', 'Git', 'GitLab', 'GitHub', 'Jira', 'Confluence', 'AWS'],
   },
   {
     title: 'Software Development Engineer 1',
     company: 'Dhan AI',
     period: 'Jun 2025 – Apr 2026',
     points: [
-      'Trained interns on the codebase, engineering practices and delivery workflows, getting them productive quickly.',
       'Worked with internal stakeholders to clarify requirements, agree priorities and plan releases.',
       'Resolved production issues on the Customer Notifications Platform, improving the reliability of customer communications.',
+      'Fixed memory leaks in a legacy Node.js service, which stopped recurring production restarts and cut API latency by 50%.',
       'Developed backend services and event-driven workflows with Node.js, TypeScript, Kafka and Redis, plus backend APIs and integrations for the Field Services & Operations Platform.',
     ],
-    environment: ['Node.js', 'TypeScript', 'Kafka', 'Redis', 'PostgreSQL', 'MongoDB', 'REST APIs', 'Docker', 'Jenkins', 'GitLab CI/CD', 'Jest'],
+    environment: ['Node.js', 'TypeScript', 'Kafka', 'Redis', 'PostgreSQL', 'MongoDB', 'REST APIs', 'Docker', 'Jenkins', 'GitLab CI/CD', 'Jest', 'Azure'],
   },
   {
     title: 'Junior Software Developer',
@@ -78,7 +81,18 @@ export const experience: Role[] = [
       'Contributed to event-driven notification workflows using Kafka and Redis, with a focus on scalability and reliability.',
       'Supported notification processing and operational troubleshooting in production.',
     ],
-    environment: ['Node.js', 'TypeScript', 'JavaScript', 'Kafka', 'Redis', 'MongoDB', 'REST APIs', 'Git'],
+    environment: ['Node.js', 'TypeScript', 'JavaScript', 'Kafka', 'Redis', 'MongoDB', 'REST APIs', 'Git', 'GCP'],
+  },
+]
+
+export const certifications = [
+  {
+    title: 'Certified Claude Developer',
+    text: 'Building production applications with Claude, covering prompt design, tool use and APIs.',
+  },
+  {
+    title: 'Certified Claude Forward Deployed Engineer (FDE)',
+    text: 'Deploying Claude-powered solutions into enterprise production environments.',
   },
 ]
 
@@ -90,7 +104,6 @@ export const achievement = {
 export type Project = {
   name: string
   role: string
-  period: string
   outcome: { value: string; label: string }
   summary: string
   points: string[]
@@ -100,21 +113,17 @@ export type Project = {
 export const projects: Project[] = [
   {
     name: 'Service Qualification Engine',
-    role: 'Backend Lead & Architect',
-    period: 'Apr 2026 – Present',
+    role: 'Lead Engineer',
     outcome: { value: '8+ systems', label: 'integrated in parallel, results streamed in real time' },
     summary: 'A platform built from scratch that determines address-level service availability, eligible products and speeds.',
     points: [
       'Integrated 8+ enterprise systems in parallel and streamed qualification results in real time using Server-Sent Events.',
-      'Implemented asynchronous bulk qualification with BullMQ and Redis, plus nearby serviceable-address discovery.',
-      'Deployed and operated the platform on Kubernetes with Elastic Stack observability.',
     ],
-    stack: ['Node.js', 'TypeScript', 'PostgreSQL', 'Redis', 'BullMQ', 'SSE', 'Kubernetes'],
+    stack: ['Node.js', 'TypeScript', 'PostgreSQL', 'Redis', 'BullMQ', 'Kubernetes'],
   },
   {
     name: 'Field Services & Operations Platform',
     role: 'Backend Engineer',
-    period: 'Dec 2025 – Apr 2026',
     outcome: { value: 'Parallel delivery', label: 'shipped on schedule alongside the Service Qualification Engine' },
     summary: 'An enterprise platform supporting service activation, troubleshooting and installation workflows.',
     points: [
@@ -126,7 +135,6 @@ export const projects: Project[] = [
   {
     name: 'Customer Notifications Platform',
     role: 'Backend Engineer',
-    period: 'Feb 2023 – Dec 2025',
     outcome: { value: '1M+ / year', label: 'notifications delivered to 300K+ live users' },
     summary: 'An enterprise platform delivering notifications reliably across distributed services.',
     points: [
@@ -142,40 +150,46 @@ export const skillGroups = [
     id: 'core',
     label: 'Languages & Core',
     description: 'The languages and fundamentals I build with every day.',
-    skills: ['Node.js', 'TypeScript', 'JavaScript', 'Python', 'Java', 'Data Structures & Algorithms', 'System Design', 'Microservices Architecture'],
+    skills: ['Node.js', 'TypeScript', 'JavaScript', 'Python', 'Java', 'Data Structures & Algorithms', 'High-Level System Design', 'Microservices'],
   },
   {
     id: 'apis',
     label: 'APIs, Frontend & AI',
     description: 'How services talk to each other and to people.',
-    skills: ['REST', 'GraphQL', 'Microservices', 'Event-Driven Architecture', 'Server-Sent Events', 'React.js', 'Agentic AI (exploring)'],
+    skills: ['REST', 'GraphQL', 'Microservices', 'Event-Driven Architecture', 'Server-Sent Events', 'React.js', 'BullMQ', 'Claude: prompt design, tool use & APIs'],
   },
   {
     id: 'data',
     label: 'Data & Messaging',
     description: 'Storage, caching, streams and queues.',
-    skills: ['PostgreSQL', 'MongoDB', 'Redis', 'Kafka', 'BullMQ'],
+    skills: ['PostgreSQL', 'MySQL', 'MSSQL', 'MongoDB', 'NoSQL', 'Redis', 'Elasticsearch', 'Kafka'],
   },
   {
     id: 'ops',
     label: 'Cloud, CI/CD & Quality',
     description: 'Shipping, running and observing it in production.',
-    skills: ['Docker', 'Kubernetes', 'Jenkins', 'GitLab CI/CD', 'Jest', 'ELK / Elastic Stack', 'Git'],
+    skills: ['Docker', 'Kubernetes', 'Jenkins', 'GitLab CI/CD', 'Jest', 'ELK / Elastic Stack', 'Git', 'AWS', 'Azure', 'GCP'],
   },
 ]
 
 export const education = [
   {
     degree: 'Bachelor of Technology, Mechanical Engineering',
-    school: 'International Institute of Information Technology (IIIT), Nuzvid',
+    school: 'International Institute of Information Technology (IIIT), Nuzvid, India',
     period: '2014 – 2018',
     grade: '8.3 / 10',
   },
   {
     degree: 'Intermediate (12th)',
-    school: null,
+    school: 'Board of Intermediate Education, Andhra Pradesh',
     period: '2012 – 2014',
     grade: '8 / 10',
+  },
+  {
+    degree: 'Secondary School Certificate (10th)',
+    school: 'Board of Secondary Education, Andhra Pradesh',
+    period: 'Mar 2012',
+    grade: '9.7 / 10',
   },
 ]
 

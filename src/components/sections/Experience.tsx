@@ -1,14 +1,14 @@
-import { Award } from 'lucide-react'
+import { Award, BadgeCheck } from 'lucide-react'
 import { Section } from '@/components/Section'
 import { Badge } from '@/components/ui/badge'
-import { achievement, experience } from '@/data/portfolio'
+import { achievement, certifications, experience } from '@/data/portfolio'
 
 export function Experience() {
   return (
     <Section
       id="experience"
       title="Experience"
-      lead="Close to four years at Dhan AI, promoted twice: from Junior Software Developer to SDE 1 to SDE 2."
+      lead="Nearly four years at Dhan AI, promoted twice: from Junior Software Developer to SDE 1 to SDE 2."
     >
       <ol className="relative space-y-12 border-l border-border pl-6 sm:pl-8">
         {experience.map((role) => (
@@ -43,13 +43,18 @@ export function Experience() {
         ))}
       </ol>
 
-      <div className="mt-12 flex gap-4 rounded-xl border border-border bg-accent/50 p-5">
-        <Award className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
-        <div>
-          <h3 className="font-semibold">{achievement.title}</h3>
-          <p className="mt-1 text-muted-foreground">{achievement.text}</p>
-        </div>
-      </div>
+      <h3 className="mt-16 text-lg font-semibold">Achievements & certifications</h3>
+      <ul className="mt-5 grid gap-4 md:grid-cols-3">
+        {[{ ...achievement, icon: Award }, ...certifications.map((c) => ({ ...c, icon: BadgeCheck }))].map((item) => (
+          <li key={item.title} className="flex gap-4 rounded-xl border border-border bg-accent/50 p-5">
+            <item.icon className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
+            <div>
+              <h4 className="font-semibold">{item.title}</h4>
+              <p className="mt-1 text-sm text-muted-foreground">{item.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </Section>
   )
 }

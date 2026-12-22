@@ -34,7 +34,7 @@ export function Hero() {
           </Button>
         </div>
 
-        <dl className="mt-14 grid max-w-3xl gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3">
+        <dl className="mt-14 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
           {impact.map((item) => (
             <div key={item.value} className="bg-background/90 p-5 backdrop-blur">
               <dt className="sr-only">{item.label}</dt>

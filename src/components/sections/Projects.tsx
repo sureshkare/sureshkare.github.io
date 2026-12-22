@@ -10,10 +10,7 @@ export function Projects() {
         {projects.map((project, i) => (
           <Card key={project.name} className={i === 0 ? 'md:col-span-2' : undefined}>
             <CardHeader>
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <CardTitle>{project.name}</CardTitle>
-                <span className="font-mono text-xs text-muted-foreground">{project.period}</span>
-              </div>
+              <CardTitle>{project.name}</CardTitle>
               <p className="text-sm text-muted-foreground">{project.role}</p>
             </CardHeader>
             <CardContent className={i === 0 ? 'grid gap-6 md:grid-cols-[1fr_15rem]' : undefined}>

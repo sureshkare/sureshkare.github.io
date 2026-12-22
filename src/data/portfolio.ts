@@ -160,7 +160,7 @@ export const skillGroups = [
   },
   {
     id: 'data',
-    label: 'Data & Messaging',
+    label: 'Databases & Messaging',
     description: 'Storage, caching, streams and queues.',
     skills: ['PostgreSQL', 'MySQL', 'MSSQL', 'MongoDB', 'NoSQL', 'Redis', 'Elasticsearch', 'Kafka'],
   },
